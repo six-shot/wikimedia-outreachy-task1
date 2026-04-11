@@ -29,16 +29,17 @@
             ];
 
             // YOUR CODE HERE
-            const monthNames = [
-                "January", "February", "March", "April", "May", "June",
-                "July", "August", "September", "October", "November", "December"
-            ];
+            const dateFormatter = new Intl.DateTimeFormat("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+            });
 
             const resultsEl = document.getElementById("results");
             const lines = data.map(function(article) {
-                const [year, month, day] = article.creation_date.split("-").map(Number);
-                const monthName = monthNames[month - 1];
-                return `Article "${article.title}" (Page ID ${article.page_id}) was created at ${monthName} ${day}, ${year}.`;
+                const date = new Date(article.creation_date + "T00:00:00");
+                const formatted = dateFormatter.format(date);
+                return `Article "${article.title}" (Page ID ${article.page_id}) was created at ${formatted}.`;
             });
 
             resultsEl.innerHTML = lines.join("<br>");
